@@ -1,1 +1,0 @@
-- Es gibt Master und Slaves.
