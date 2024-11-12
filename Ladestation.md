@@ -1,15 +1,26 @@
 # Allgemein
 - Es gibt Master und Slaves.
 - Alle sind Dezibots.
-- Master hat Zusatzhardware (Ladestation).
+- Master hat Zusatzhardware (Ladestation) + Backend (externe Maschine) zur Berechnung Auswahl nächster Slave zum Laden.
 - Master hat dauerhafte Stromversorgung (USB).
-- Master sendet IR-Positionssignal auf ??Hz.
+- Master sendet IR-Signal auf ??Hz
+- Master sendet zusätzlich slave-spezifisches IR-Signal auf ??Hz gdw. Backend Master anweist, dass spezifischer Slave zur Ladestation loslaufen muss
+  - Betonung: Loslaufen
+    - Backend streamt Laufplan, Master kommuniziert diesen
+    - Dadurch kann Backend Ladeplan mit flüssiger Auslastung der Ladestation ermitteln
 - Slave kann in Richtung IR-Signal laufen um Ladestation zu finden.
+  - Verhalten der Slaves unmittelbar um Ladestation noch fraglich
+    - Master gibt hier bestenfalls Anweisung an wartende Slaves, wer tatsächlich als nächstes lädt - Information kommt mglw. vom Backend
+    - Oder: Wartende Slaves kommunizieren untereinander
+      - dezentralisiert hier durchaus sinnvoll, da Slaves eh miteinander kommunizieren müssen, um sich den Weg in die Ladestation frei zu halten
 - Ladestation ist mechanisch so konzipiert, dass ein Verpolungsschutz sichergestellt ist.
-
-# Kommunikation
-- Master verwaltet Queue
-- Slaves müssen sich beim Master mit ihrem Akkustand anmelden.
-- Master wählt einen der angemeldeten aus.
-- Gewählter Slave geht zur Ladestation, andere Slaves müssen den Platz unmittelbar vor der Ladestation freihalten.
-- Weglänge wird aktuell ignoriert.
+- Anweisungsreihenfolge des Masters zum Loslaufen der Slaves ist Spezifikation in C++ beim Master
+  - Default-Implementierung: Externes Backend ermittelt Laufplan - Eingabe zur Erstellung Laufplan
+- Slaves streamen periodisch Metriken zum Master/Backend
+  - verbleibende `mAh`
+  - Entfernung zur Ladestation
+- Backend ermittelt daraus zusätzliche Informationen
+  - z.B.: 
+    - Vorraussichtlicher Verbrauch pro Slave
+    - Vorraussichtliche Entfernung zur Ladestation in `t + i` Zeitpunkten
+  - Aus Informationen wird dann Laufplan erzeugt
