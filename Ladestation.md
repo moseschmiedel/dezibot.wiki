@@ -4,7 +4,11 @@
 - Master hat Zusatzhardware (Ladestation) + Backend (externe Maschine) zur Berechnung Auswahl nächster Slave zum Laden.
 - Master hat dauerhafte Stromversorgung (USB).
 - Master sendet IR-Signal auf ??Hz
-- Master sendet zusätzlich slave-spezifisches IR-Signal auf ??Hz gdw. Backend Master anweist, dass spezifischer Slave zur Ladestation loslaufen muss
+- Master sendet zusätzlich slave-spezifisches Signal auf ??Hz gdw. Backend Master anweist, dass spezifischer Slave zur Ladestation loslaufen 
+muss
+  - Slave-spezifisches Signal noch unklar
+    - Vermutlich Unicast
+    - Auch spezifische IR-Frequenz denkbar denkbar
   - Betonung: Loslaufen
     - Backend streamt Laufplan, Master kommuniziert diesen
     - Dadurch kann Backend Ladeplan mit flüssiger Auslastung der Ladestation ermitteln
